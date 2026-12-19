@@ -1,95 +1,316 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Card from '../components/Card.astro';
 ---
 
-<Layout title="test">
-	<main>
-			<path
-				fill-rule="evenodd"
-				clip-rule="evenodd"
-				d="M167.19 364.254C83.4786 364.254 0 404.819 0 404.819C0 404.819 141.781 19.4876 142.087 18.7291C146.434 7.33701 153.027 0 162.289 0H332.441C341.703 0 348.574 7.33701 352.643 18.7291C352.92 19.5022 494.716 404.819 494.716 404.819C494.716 404.819 426.67 364.254 327.525 364.254L264.41 169.408C262.047 159.985 255.147 153.581 247.358 153.581C239.569 153.581 232.669 159.985 230.306 169.408L167.19 364.254ZM160.869 530.172C160.877 530.18 160.885 530.187 160.894 530.195L160.867 530.181C160.868 530.178 160.868 530.175 160.869 530.172ZM136.218 411.348C124.476 450.467 132.698 504.458 160.869 530.172C160.997 529.696 161.125 529.242 161.248 528.804C161.502 527.907 161.737 527.073 161.917 526.233C165.446 509.895 178.754 499.52 195.577 500.01C211.969 500.487 220.67 508.765 223.202 527.254C224.141 534.12 224.23 541.131 224.319 548.105C224.328 548.834 224.337 549.563 224.347 550.291C224.563 566.098 228.657 580.707 237.264 593.914C245.413 606.426 256.108 615.943 270.749 622.478C270.593 621.952 270.463 621.508 270.35 621.126C270.045 620.086 269.872 619.499 269.685 618.911C258.909 585.935 266.668 563.266 295.344 543.933C298.254 541.971 301.187 540.041 304.12 538.112C310.591 533.854 317.059 529.599 323.279 525.007C345.88 508.329 360.09 486.327 363.431 457.844C364.805 446.148 363.781 434.657 359.848 423.275C358.176 424.287 356.587 425.295 355.042 426.275C351.744 428.366 348.647 430.33 345.382 431.934C303.466 452.507 259.152 455.053 214.03 448.245C184.802 443.834 156.584 436.019 136.218 411.348Z"
-				fill="url(#paint0_linear_1805_24383)"></path>
-			<defs>
-				<linearGradient
-					id="paint0_linear_1805_24383"
-					x1="247.358"
-					y1="0"
-					x2="247.358"
-					y2="622.479"
-					gradientUnits="userSpaceOnUse"
-				>
-					<stop stop-opacity="0.9"></stop>
-					<stop offset="1" stop-opacity="0.2"></stop>
-				</linearGradient>
-			</defs>
-		</svg>
-		<h1>Hi, I'm <span class="text-gradient">Tanish</span></h1>
-		<ul role="list" class="link-card-grid">
-			<Card
-				href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-				title="My projects"
-				body="Populate later"
-			/>
-		</ul>
+<Layout title="Tanish — Home" activePage="home">
+	<main class="home">
+		<section class="hero" aria-labelledby="hero-title">
+			<div class="hero-copy">
+				<p class="eyebrow"><span class="eyebrow-line"></span> PERSONAL WEBSITE · EST. 2024</p>
+				<h1 id="hero-title">Hi, I'm<br /><span>Tanish.</span></h1>
+				<p class="intro">A curious human making things for the web, learning as I go, and collecting good ideas along the way.</p>
+				<div class="hero-actions">
+					<a class="button button-primary" href="/projects/">Explore my projects <span aria-hidden="true">↗</span></a>
+					<a class="text-link" href="/pong/">Take a break with Pong <span aria-hidden="true">→</span></a>
+				</div>
+			</div>
+			<div class="hero-art" aria-hidden="true">
+				<div class="orbit orbit-one"></div>
+				<div class="orbit orbit-two"></div>
+				<div class="orb-core"><span>t</span></div>
+				<div class="orbit-dot dot-one"></div>
+				<div class="orbit-dot dot-two"></div>
+				<div class="orbit-dot dot-three"></div>
+				<div class="art-caption">always in progress <span>✳</span></div>
+				<div class="art-index">01 — 03</div>
+			</div>
+		</section>
+
+		<section class="quick-links" aria-label="Explore the site">
+			<a class="quick-card" href="/projects/">
+				<span class="quick-icon projects-icon" aria-hidden="true">▦</span>
+				<span class="quick-copy"><span class="quick-title">My projects</span><span class="quick-description">A growing collection of things I've made.</span></span>
+				<span class="quick-arrow" aria-hidden="true">↗</span>
+			</a>
+			<a class="quick-card" href="/pong/">
+				<span class="quick-icon game-icon" aria-hidden="true">⌁</span>
+				<span class="quick-copy"><span class="quick-title">A quick game?</span><span class="quick-description">Classic Pong. You versus the computer.</span></span>
+				<span class="quick-arrow" aria-hidden="true">↗</span>
+			</a>
+		</section>
+
+		<div class="home-note"><span>✳</span> This site is a work in progress. Come back soon.</div>
 	</main>
 </Layout>
 
 <style>
-	main {
-		margin: auto;
-		padding: 1rem;
-		width: 800px;
-		max-width: calc(100% - 2rem);
-		color: white;
-		font-size: 20px;
-		line-height: 1.6;
+	.home {
+		width: min(1000px, calc(100% - 64px));
+		margin: 0 auto;
 	}
-	.astro-a {
-		position: absolute;
-		top: -32px;
-		left: 50%;
-		transform: translatex(-50%);
-		width: 220px;
-		height: auto;
-		z-index: -1;
+	.hero {
+		display: grid;
+		grid-template-columns: 1fr 0.95fr;
+		align-items: center;
+		gap: 55px;
+		min-height: 510px;
+		padding: 36px 0 28px;
+	}
+	.eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0 0 25px;
+		color: var(--muted);
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+	}
+	.eyebrow-line {
+		width: 23px;
+		height: 1px;
+		background: var(--accent);
 	}
 	h1 {
-		font-size: 4rem;
-		font-weight: 700;
-		line-height: 1;
-		text-align: center;
-		margin-bottom: 1em;
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(72px, 10vw, 112px);
+		font-weight: 750;
+		letter-spacing: -0.075em;
+		line-height: 0.84;
 	}
-	.text-gradient {
-		background-image: var(--accent-gradient);
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-		background-size: 400%;
-		background-position: 0%;
+	h1 span {
+		color: var(--accent);
 	}
-	.instructions {
-		margin-bottom: 2rem;
-		border: 1px solid rgba(var(--accent-light), 25%);
-		background: linear-gradient(rgba(var(--accent-dark), 66%), rgba(var(--accent-dark), 33%));
-		padding: 1.5rem;
+	.intro {
+		max-width: 355px;
+		margin: 27px 0 0;
+		color: var(--muted);
+		font-size: 14px;
+		line-height: 1.8;
+	}
+	.hero-actions {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 21px;
+		margin-top: 29px;
+	}
+	.button {
+		display: inline-flex;
+		align-items: center;
+		gap: 15px;
+		padding: 13px 17px;
 		border-radius: 8px;
+		font-size: 11px;
+		font-weight: 700;
+		text-decoration: none;
+		transition: transform 160ms ease, background 160ms ease;
 	}
-	.instructions code {
-		font-size: 0.8em;
-		font-weight: bold;
-		background: rgba(var(--accent-light), 12%);
-		color: rgb(var(--accent-light));
-		border-radius: 4px;
-		padding: 0.3em 0.4em;
+	.button:hover {
+		transform: translateY(-2px);
 	}
-	.instructions strong {
-		color: rgb(var(--accent-light));
+	.button-primary {
+		color: var(--accent-ink);
+		background: var(--accent);
 	}
-	.link-card-grid {
+	.button-primary:hover {
+		background: #d7ff84;
+	}
+	.text-link {
+		color: var(--muted);
+		font-size: 11px;
+		text-decoration: none;
+	}
+	.text-link:hover {
+		color: var(--text);
+	}
+	.text-link span {
+		padding-left: 4px;
+		color: var(--accent);
+	}
+	.hero-art {
+		position: relative;
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(24ch, 1fr));
-		gap: 2rem;
-		padding: 0;
+		min-height: 330px;
+		place-items: center;
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-radius: 18px;
+		background:
+			linear-gradient(rgba(196, 220, 202, 0.035) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(196, 220, 202, 0.035) 1px, transparent 1px),
+			radial-gradient(ellipse at center, rgba(111, 143, 78, 0.12), transparent 65%),
+			#111816;
+		background-size: 30px 30px, 30px 30px, auto, auto;
+	}
+	.orbit {
+		position: absolute;
+		width: 225px;
+		height: 225px;
+		border: 1px solid rgba(200, 241, 105, 0.16);
+		border-radius: 50%;
+		transform: rotate(-35deg) scaleY(0.55);
+	}
+	.orbit-one {
+		width: 300px;
+		height: 300px;
+		transform: rotate(38deg) scaleY(0.55);
+	}
+	.orbit-two {
+		width: 190px;
+		height: 190px;
+		transform: rotate(-35deg) scaleY(0.55);
+	}
+	.orb-core {
+		display: grid;
+		width: 105px;
+		height: 105px;
+		place-items: center;
+		border: 1px solid rgba(200, 241, 105, 0.65);
+		border-radius: 32px;
+		background: linear-gradient(140deg, #d7ff88, #a5cb4e);
+		box-shadow: 0 0 70px rgba(200, 241, 105, 0.18), inset 0 1px rgba(255,255,255,0.65);
+		transform: rotate(-12deg);
+	}
+	.orb-core span {
+		color: #233213;
+		font-family: var(--font-display);
+		font-size: 63px;
+		font-weight: 800;
+		line-height: 1;
+		transform: rotate(12deg);
+	}
+	.orbit-dot {
+		position: absolute;
+		width: 10px;
+		height: 10px;
+		border: 3px solid #111816;
+		border-radius: 50%;
+		background: var(--accent);
+		box-shadow: 0 0 18px rgba(200, 241, 105, 0.65);
+	}
+	.dot-one {
+		top: 28%;
+		left: 26%;
+	}
+	.dot-two {
+		right: 23%;
+		bottom: 27%;
+		width: 7px;
+		height: 7px;
+	}
+	.dot-three {
+		top: 21%;
+		right: 28%;
+		width: 5px;
+		height: 5px;
+		opacity: 0.55;
+	}
+	.art-caption,
+	.art-index {
+		position: absolute;
+		bottom: 17px;
+		color: var(--muted);
+		font-size: 9px;
+		letter-spacing: 0.08em;
+	}
+	.art-caption {
+		left: 19px;
+	}
+	.art-caption span {
+		margin-left: 3px;
+		color: var(--accent);
+	}
+	.art-index {
+		right: 19px;
+	}
+	.quick-links {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 13px;
+		margin-top: 5px;
+	}
+	.quick-card {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		min-width: 0;
+		padding: 18px;
+		border: 1px solid var(--line);
+		border-radius: 11px;
+		background: rgba(18, 25, 24, 0.7);
+		text-decoration: none;
+		transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
+	}
+	.quick-card:hover {
+		transform: translateY(-2px);
+		border-color: rgba(200, 241, 105, 0.4);
+		background: var(--surface);
+	}
+	.quick-icon {
+		display: grid;
+		width: 38px;
+		height: 38px;
+		flex: 0 0 auto;
+		place-items: center;
+		border-radius: 10px;
+		font-size: 19px;
+	}
+	.projects-icon {
+		color: #c8f169;
+		background: rgba(200, 241, 105, 0.1);
+	}
+	.game-icon {
+		color: #91caff;
+		background: rgba(99, 174, 241, 0.12);
+	}
+	.quick-copy {
+		display: grid;
+		gap: 5px;
+	}
+	.quick-title {
+		font-size: 12px;
+		font-weight: 700;
+	}
+	.quick-description {
+		color: var(--muted);
+		font-size: 10px;
+	}
+	.quick-arrow {
+		margin-left: auto;
+		color: var(--muted);
+		font-size: 14px;
+	}
+	.quick-card:hover .quick-arrow {
+		color: var(--accent);
+	}
+	.home-note {
+		margin-top: 21px;
+		color: var(--muted);
+		font-size: 10px;
+		text-align: center;
+	}
+	.home-note span {
+		margin-right: 4px;
+		color: var(--accent);
+	}
+	@media (max-width: 720px) {
+		.home {
+			width: calc(100% - 36px);
+		}
+		.hero {
+			grid-template-columns: 1fr;
+			gap: 36px;
+			padding-top: 55px;
+		}
+		.hero-art {
+			min-height: 280px;
+		}
+	}
+	@media (max-width: 520px) {
+		.quick-links {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>
