@@ -1,41 +1,193 @@
 ---
 interface Props {
 	title: string;
+	activePage?: 'home' | 'projects' | 'pong';
 }
 
-const { title } = Astro.props;
+const { title, activePage } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Astro description" />
+		<meta name="description" content="Tanish's personal corner of the internet." />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 	</head>
 	<body>
+		<header class="site-header">
+			<a class="brand" href="/" aria-label="Tanish home"><span class="brand-mark">t.</span><span>tanish<span class="brand-dot">.</span></span></a>
+			<nav aria-label="Main navigation">
+				<a href="/" aria-current={activePage === 'home' ? 'page' : undefined}>Home</a>
+				<a href="/projects/" aria-current={activePage === 'projects' ? 'page' : undefined}>My Projects</a>
+				<a href="/pong/" aria-current={activePage === 'pong' ? 'page' : undefined}>Pong <span class="nav-spark" aria-hidden="true">↗</span></a>
+			</nav>
+			<span class="header-note"><span class="status-dot"></span> A little corner of the web</span>
+		</header>
 		<slot />
+		<footer class="site-footer">
+			<span>Made with curiosity <span aria-hidden="true">✳</span></span>
+			<a href="/">Back to the beginning ↑</a>
+		</footer>
 	</body>
 </html>
 <style is:global>
 	:root {
-		--accent: 136, 58, 234;
-		--accent-light: 224, 204, 250;
-		--accent-dark: 49, 10, 101;
-		--accent-gradient: linear-gradient(
-			45deg,
-			rgb(var(--accent)),
-			rgb(var(--accent-light)) 30%,
-			white 60%
-		);
+		color-scheme: dark;
+		--background: #0c1110;
+		--surface: #121918;
+		--surface-raised: #18211f;
+		--text: #f0f3ed;
+		--muted: #9aa8a0;
+		--line: rgba(224, 239, 229, 0.1);
+		--accent: #c8f169;
+		--accent-ink: #17200c;
+		--font-display: "Arial Narrow", "Avenir Next Condensed", system-ui, sans-serif;
 	}
 	html {
-		font-family: system-ui, sans-serif;
-		background: #13151a;
-		background-size: 224px;
+		min-width: 320px;
+		background: var(--background);
+		scroll-behavior: smooth;
+	}
+	body {
+		margin: 0;
+		color: var(--text);
+		font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+		-webkit-font-smoothing: antialiased;
+		background-image: radial-gradient(ellipse at 50% -30%, rgba(80, 110, 75, 0.17), transparent 62%);
+	}
+	a {
+		color: inherit;
+	}
+	::selection {
+		color: var(--accent-ink);
+		background: var(--accent);
+	}
+	:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 4px;
+	}
+	.site-header {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: min(1120px, calc(100% - 64px));
+		margin: 0 auto;
+		padding: 25px 0;
+		border-bottom: 1px solid var(--line);
+	}
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 16px;
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		text-decoration: none;
+	}
+	.brand-mark {
+		display: grid;
+		width: 31px;
+		height: 31px;
+		place-items: center;
+		border-radius: 10px;
+		color: var(--accent-ink);
+		background: var(--accent);
+		font-size: 17px;
+	}
+	.brand-dot {
+		color: var(--accent);
+	}
+	.site-header nav {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 5px;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: rgba(17, 24, 21, 0.78);
+	}
+	.site-header nav a {
+		padding: 9px 15px;
+		border-radius: 999px;
+		color: var(--muted);
+		font-size: 12px;
+		font-weight: 600;
+		text-decoration: none;
+		transition: color 160ms ease, background 160ms ease;
+	}
+	.site-header nav a:hover,
+	.site-header nav a[aria-current="page"] {
+		color: var(--text);
+		background: var(--surface-raised);
+	}
+	.site-header nav a[aria-current="page"] {
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+	.nav-spark {
+		color: var(--accent);
+	}
+	.header-note {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--muted);
+		font-size: 11px;
+	}
+	.status-dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--accent);
+		box-shadow: 0 0 12px rgba(200, 241, 105, 0.5);
+	}
+	.site-footer {
+		display: flex;
+		justify-content: space-between;
+		width: min(1120px, calc(100% - 64px));
+		margin: 80px auto 0;
+		padding: 22px 0 30px;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 11px;
+	}
+	.site-footer span span {
+		color: var(--accent);
+	}
+	.site-footer a {
+		text-decoration: none;
+	}
+	.site-footer a:hover {
+		color: var(--accent);
+	}
+	@media (max-width: 650px) {
+		.site-header {
+			width: calc(100% - 36px);
+			flex-wrap: wrap;
+			gap: 18px;
+			padding: 18px 0;
+		}
+		.site-header nav {
+			order: 3;
+			width: 100%;
+			justify-content: center;
+		}
+		.site-header nav a {
+			flex: 1;
+			padding: 9px 8px;
+			text-align: center;
+		}
+		.header-note {
+			font-size: 0;
+		}
+		.site-footer {
+			width: calc(100% - 36px);
+		}
 	}
 	code {
 		font-family:
